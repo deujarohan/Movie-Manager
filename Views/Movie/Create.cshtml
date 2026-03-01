@@ -1,0 +1,35 @@
+@model MoviesManager.Models.Movie
+
+<h2>Add New Movies</h2>
+
+<form action="/Movie/Create" method="POST">
+    <div class="form-group">
+        <label for="Title" class="form-label">Title</label>
+        <input type="text" class="form-control" id="Title" name="Title" required />
+    </div>
+    <div class="form-group">
+        <label for="Director" class="form-label">Director</label>
+        <input type="text" class="form-control" id="Director" name="Director" required />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Genre" class="form-label"></label>
+        <input asp-for="Genre" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="ReleaseYear" class="form-label"></label>
+        <input asp-for="ReleaseYear" class="form-control" type="number" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Rating" class="form-label"></label>
+        <input asp-for="Rating" class="form-control" type="number" min="1" max="5" />
+    </div>
+
+
+
+    <button type="submit" class="btn btn-primary">Add Movie</button>
+</form>
+
+<a href="/Movie" class="btn btn-secondary mt-3">Back to Movies List</a>

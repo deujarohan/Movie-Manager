@@ -1,0 +1,42 @@
+@model MoviesManager.Models.Movie
+
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<h2>Edit Movie</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label class="form-label">Title</label><br />
+        <input asp-for="Title" />
+    </div>
+
+    <div>
+        <label class="form-label">Director</label><br />
+        <input asp-for="Director" />
+    </div>
+
+    <div>
+        <label class="form-label">Genre</label><br />
+        <input asp-for="Genre" />
+    </div>
+
+    <div>
+        <label class="form-label">Release Year</label><br />
+        <input asp-for="ReleaseYear" type="number" />
+    </div>
+
+    <div>
+        <label class="form-label">Rating</label><br />
+        <input asp-for="Rating" type="number" />
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-success">Update</button>
+    <a asp-action="Index">Cancel</a>
+
+</form>
