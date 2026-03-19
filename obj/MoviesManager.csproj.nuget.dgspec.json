@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\rroha\\OneDrive\\Desktop\\sem 2_DotNet\\C0957767_assign02\\MoviesManager\\MoviesManager.csproj": {}
+    "C:\\Users\\rroha\\OneDrive\\Desktop\\sem 2_DotNet\\C0957767_assign03\\MoviesManager\\MoviesManager.csproj": {}
   },
   "projects": {
-    "C:\\Users\\rroha\\OneDrive\\Desktop\\sem 2_DotNet\\C0957767_assign02\\MoviesManager\\MoviesManager.csproj": {
+    "C:\\Users\\rroha\\OneDrive\\Desktop\\sem 2_DotNet\\C0957767_assign03\\MoviesManager\\MoviesManager.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\rroha\\OneDrive\\Desktop\\sem 2_DotNet\\C0957767_assign02\\MoviesManager\\MoviesManager.csproj",
+        "projectUniqueName": "C:\\Users\\rroha\\OneDrive\\Desktop\\sem 2_DotNet\\C0957767_assign03\\MoviesManager\\MoviesManager.csproj",
         "projectName": "MoviesManager",
-        "projectPath": "C:\\Users\\rroha\\OneDrive\\Desktop\\sem 2_DotNet\\C0957767_assign02\\MoviesManager\\MoviesManager.csproj",
+        "projectPath": "C:\\Users\\rroha\\OneDrive\\Desktop\\sem 2_DotNet\\C0957767_assign03\\MoviesManager\\MoviesManager.csproj",
         "packagesPath": "C:\\Users\\rroha\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\rroha\\OneDrive\\Desktop\\sem 2_DotNet\\C0957767_assign02\\MoviesManager\\obj\\",
+        "outputPath": "C:\\Users\\rroha\\OneDrive\\Desktop\\sem 2_DotNet\\C0957767_assign03\\MoviesManager\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -50,6 +50,14 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.1.0, )"
+            },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
             "Microsoft.EntityFrameworkCore.Sqlite": {
               "target": "Package",
               "version": "[8.0.5, )"
@@ -59,6 +67,22 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[8.0.5, )"
+            },
+            "Microsoft.IdentityModel.Tokens": {
+              "target": "Package",
+              "version": "[8.16.0, )"
+            },
+            "MongoDB.Driver": {
+              "target": "Package",
+              "version": "[3.7.1, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.5.0, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[8.16.0, )"
             }
           },
           "imports": [

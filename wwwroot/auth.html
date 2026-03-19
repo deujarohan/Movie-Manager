@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies App – Auth</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: sans-serif;
+        background: #f3f4f6;
+        padding: 40px 20px;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 32px;
+        color: #111827;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        max-width: 860px;
+        margin: 0 auto 32px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 10px;
+        padding: 24px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+
+      .card h2 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: #111827;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: #2563eb;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        margin-top: 4px;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+      button.danger {
+        background: #dc2626;
+      }
+      button.danger:hover {
+        background: #b91c1c;
+      }
+      button.success {
+        background: #16a34a;
+      }
+      button.success:hover {
+        background: #15803d;
+      }
+
+      pre {
+        margin-top: 12px;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 10px;
+        font-size: 12px;
+        white-space: pre-wrap;
+        word-break: break-all;
+        max-height: 150px;
+        overflow-y: auto;
+        color: #374151;
+      }
+
+      .token-bar {
+        max-width: 860px;
+        margin: 0 auto 24px;
+        background: white;
+        border-radius: 10px;
+        padding: 16px 24px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .token-bar span {
+        font-size: 13px;
+        color: #6b7280;
+        white-space: nowrap;
+      }
+
+      .token-display {
+        flex: 1;
+        font-size: 12px;
+        color: #111827;
+        background: #f3f4f6;
+        border-radius: 6px;
+        padding: 8px 10px;
+        word-break: break-all;
+        font-family: monospace;
+        min-height: 36px;
+      }
+
+      .badge {
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .badge.active {
+        background: #dcfce7;
+        color: #15803d;
+      }
+      .badge.inactive {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+
+      .full-card {
+        max-width: 860px;
+        margin: 0 auto 24px;
+        background: white;
+        border-radius: 10px;
+        padding: 24px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+
+      .full-card h2 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: #111827;
+      }
+
+      .movie-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-top: 16px;
+      }
+
+      th {
+        text-align: left;
+        padding: 8px 10px;
+        background: #f9fafb;
+        border-bottom: 1px solid #e5e7eb;
+        color: #6b7280;
+        font-weight: 600;
+      }
+
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #f3f4f6;
+        color: #111827;
+      }
+
+      .actions {
+        display: flex;
+        gap: 6px;
+      }
+
+      .actions button {
+        width: auto;
+        padding: 4px 10px;
+        font-size: 12px;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Movies Manager</h1>
+
+    <!-- Token Status Bar -->
+    <div class="token-bar">
+      <span>JWT Token:</span>
+      <div class="token-display" id="token-display">
+        No token — please login first.
+      </div>
+      <span id="token-badge" class="badge inactive">Not logged in</span>
+    </div>
+
+    <!-- Register + Login -->
+    <div class="grid">
+      <div class="card">
+        <h2>Register</h2>
+        <input id="reg-user" placeholder="Username" />
+        <input id="reg-pass" placeholder="Password" type="password" />
+        <button onclick="register()">Create Account</button>
+        <pre id="reg-result"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Login</h2>
+        <input id="login-user" placeholder="Username" />
+        <input id="login-pass" placeholder="Password" type="password" />
+        <button onclick="login()">Login</button>
+        <pre id="login-result"></pre>
+      </div>
+    </div>
+
+    <!-- Movies Section -->
+    <div class="full-card">
+      <h2>Add Movie</h2>
+      <div class="movie-form">
+        <input id="m-title" placeholder="Title" />
+        <input id="m-director" placeholder="Director" />
+        <input id="m-genre" placeholder="Genre" />
+        <input id="m-year" placeholder="Release Year" type="number" />
+        <input
+          id="m-rating"
+          placeholder="Rating (1-5)"
+          type="number"
+          min="1"
+          max="5"
+        />
+        <button class="success" onclick="addMovie()">Add Movie</button>
+      </div>
+      <pre id="add-result"></pre>
+    </div>
+
+    <div class="full-card">
+      <h2>
+        All Movies
+        <button
+          style="width: auto; padding: 6px 14px; font-size: 13px; float: right"
+          onclick="getMovies()"
+        >
+          Refresh
+        </button>
+      </h2>
+      <table id="movies-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Director</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>Rating</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="movies-body">
+          <tr>
+            <td
+              colspan="6"
+              style="color: #9ca3af; text-align: center; padding: 20px"
+            >
+              Login and click Refresh to load movies.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <script>
+      let token = "";
+
+      function setToken(t) {
+        token = t;
+        document.getElementById("token-display").textContent = t || "No token.";
+        const badge = document.getElementById("token-badge");
+        badge.textContent = t ? "Logged in" : "Not logged in";
+        badge.className = "badge " + (t ? "active" : "inactive");
+      }
+
+      function authHeaders() {
+        return {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        };
+      }
+
+      async function register() {
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: document.getElementById("reg-user").value,
+            password: document.getElementById("reg-pass").value,
+          }),
+        });
+        const text = await res.text();
+        document.getElementById("reg-result").textContent = res.ok
+          ? "✓ " + text
+          : "✗ " + text;
+      }
+
+      async function login() {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: document.getElementById("login-user").value,
+            password: document.getElementById("login-pass").value,
+          }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setToken(data.token);
+          document.getElementById("login-result").textContent =
+            "✓ Login successful.";
+        } else {
+          const text = await res.text();
+          document.getElementById("login-result").textContent = "✗ " + text;
+          setToken("");
+        }
+      }
+
+      async function getMovies() {
+        const res = await fetch("/api/moviesapi", { headers: authHeaders() });
+        if (!res.ok) {
+          document.getElementById(
+            "movies-body"
+          ).innerHTML = `<tr><td colspan="6" style="color:#dc2626;text-align:center;padding:20px">
+            ${
+              res.status === 401
+                ? "401 Unauthorized — please login first."
+                : "Error: " + res.status
+            }
+          </td></tr>`;
+          return;
+        }
+        const movies = await res.json();
+        if (movies.length === 0) {
+          document.getElementById("movies-body").innerHTML =
+            '<tr><td colspan="6" style="color:#9ca3af;text-align:center;padding:20px">No movies found.</td></tr>';
+          return;
+        }
+        document.getElementById("movies-body").innerHTML = movies
+          .map(
+            (m) => `
+        <tr>
+          <td>${m.title}</td>
+          <td>${m.director}</td>
+          <td>${m.genre}</td>
+          <td>${m.releaseYear}</td>
+          <td>${m.rating}</td>
+          <td class="actions">
+            <button onclick="deleteMovie('${m.id}')" class="danger">Delete</button>
+          </td>
+        </tr>
+      `
+          )
+          .join("");
+      }
+
+      async function addMovie() {
+        const movie = {
+          title: document.getElementById("m-title").value,
+          director: document.getElementById("m-director").value,
+          genre: document.getElementById("m-genre").value,
+          releaseYear: parseInt(document.getElementById("m-year").value),
+          rating: parseInt(document.getElementById("m-rating").value),
+        };
+        const res = await fetch("/api/moviesapi", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify(movie),
+        });
+        if (res.ok) {
+          document.getElementById("add-result").textContent =
+            "✓ Movie added successfully.";
+          document.getElementById("m-title").value = "";
+          document.getElementById("m-director").value = "";
+          document.getElementById("m-genre").value = "";
+          document.getElementById("m-year").value = "";
+          document.getElementById("m-rating").value = "";
+          getMovies();
+        } else {
+          const text = await res.text();
+          document.getElementById("add-result").textContent = "✗ " + text;
+        }
+      }
+
+      async function deleteMovie(id) {
+        if (!confirm("Delete this movie?")) return;
+        const res = await fetch("/api/moviesapi/" + id, {
+          method: "DELETE",
+          headers: authHeaders(),
+        });
+        if (res.ok) getMovies();
+        else alert("Delete failed: " + res.status);
+      }
+    </script>
+  </body>
+</html>

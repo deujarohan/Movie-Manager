@@ -1,20 +1,19 @@
 # Movie Management System
 
-## MVC Application – Run Instructions & Screenshots
-
 Student Name = Rohan Deuja
 Student Number = C0957767
 
 ## Project Overview
 
-This project is a simple Movie Management System developed using the MVC (Model–View–Controller) pattern.
-The application allows users to:
-• View a list of movies
-• Add new movies
-• Edit existing movies
-• Delete movies
-All movie data is hardcoded in the application.
-No database or form validation is used, as per assignment requirements.
+This project extends the Movies Manager application from Assignment 2 by replacing the SQLite/EF Core backend with MongoDB Atlas and securing all movie API endpoints using JWT-based authentication.
+
+### Technologies Used:
+
+1. ASP.NET Core MVC (.NET 8)
+2. MongoDB Atlas (cloud database)
+3. JWT Bearer Authentication
+4. BCrypt password hashing
+5. Swagger UI for API testing
 
 ## How to Run the Application
 
@@ -24,5 +23,8 @@ No database or form validation is used, as per assignment requirements.
 4. Run the following command:
    dotnet run
 5. Open your browser and navigate to:
-   http://localhost:5052
+   http://localhost:5052/swagger
+   for swagger
+   http://localhost:5052/auth.html
+   for auth.html
    The application should now be running locally.
