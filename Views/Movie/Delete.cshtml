@@ -4,19 +4,31 @@
     ViewData["Title"] = "Delete Movie";
 }
 
-<h2>Delete Movie</h2>
-
-<p>Are you sure you want to delete this movie?</p>
-
-<ul class="list-group list-group-flush">
-    <li class="list-group-item"><strong>Title:</strong> @Model.Title</li>
-    <li class="list-group-item"><strong>Director:</strong> @Model.Director</li>
-    <li class="list-group-item"><strong>Genre:</strong> @Model.Genre</li>
-    <li class="list-group-item"><strong>Year:</strong> @Model.ReleaseYear</li>
-</ul>
-
-<form asp-action="Delete" method="post">
-    <input type="hidden" asp-for="Id" />
-    <button type="submit" class="btn btn-danger">Yes, Delete</button>
-    <a asp-action="Index">Cancel</a>
-</form>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Delete Movie</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    Are you sure you want to delete this movie? This action cannot be undone.
+                </div>
+                <ul class="list-group list-group-flush mb-4">
+                    <li class="list-group-item"><strong>Title:</strong> @Model.Title</li>
+                    <li class="list-group-item"><strong>Director:</strong> @Model.Director</li>
+                    <li class="list-group-item"><strong>Genre:</strong> @Model.Genre</li>
+                    <li class="list-group-item"><strong>Year:</strong> @Model.ReleaseYear</li>
+                    <li class="list-group-item"><strong>Rating:</strong> @Model.Rating / 5</li>
+                </ul>
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

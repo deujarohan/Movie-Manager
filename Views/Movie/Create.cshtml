@@ -1,35 +1,43 @@
 @model MoviesManager.Models.Movie
 
-<h2>Add New Movies</h2>
+@{
+    ViewData["Title"] = "Add Movie";
+}
 
-<form action="/Movie/Create" method="POST">
-    <div class="form-group">
-        <label for="Title" class="form-label">Title</label>
-        <input type="text" class="form-control" id="Title" name="Title" required />
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Add New Movie</h4>
+            </div>
+            <div class="card-body">
+                <form action="/Movie/Create" method="POST">
+                    <div class="mb-3">
+                        <label for="Title" class="form-label fw-bold">Title</label>
+                        <input type="text" class="form-control" id="Title" name="Title" placeholder="Enter movie title" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="Director" class="form-label fw-bold">Director</label>
+                        <input type="text" class="form-control" id="Director" name="Director" placeholder="Enter director name" required />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Genre" class="form-label fw-bold"></label>
+                        <input asp-for="Genre" class="form-control" placeholder="e.g. Action, Drama, Sci-Fi" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ReleaseYear" class="form-label fw-bold"></label>
+                        <input asp-for="ReleaseYear" class="form-control" type="number" min="1888" max="2100" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Rating" class="form-label fw-bold">Rating (1-5)</label>
+                        <input asp-for="Rating" class="form-control" type="number" min="1" max="5" />
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Add Movie</button>
+                        <a href="/Movie" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
-    <div class="form-group">
-        <label for="Director" class="form-label">Director</label>
-        <input type="text" class="form-control" id="Director" name="Director" required />
-    </div>
-
-    <div class="form-group mb-3">
-        <label asp-for="Genre" class="form-label"></label>
-        <input asp-for="Genre" class="form-control" />
-    </div>
-
-    <div class="form-group mb-3">
-        <label asp-for="ReleaseYear" class="form-label"></label>
-        <input asp-for="ReleaseYear" class="form-control" type="number" />
-    </div>
-
-    <div class="form-group mb-3">
-        <label asp-for="Rating" class="form-label"></label>
-        <input asp-for="Rating" class="form-control" type="number" min="1" max="5" />
-    </div>
-
-
-
-    <button type="submit" class="btn btn-primary">Add Movie</button>
-</form>
-
-<a href="/Movie" class="btn btn-secondary mt-3">Back to Movies List</a>
+</div>
